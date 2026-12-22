@@ -4,11 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123d2b">
+  <meta name="theme-color" content="#092b50">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VENCOMFE | Comprá, vendé y publicá">
+  <meta property="og:description" content="El mercado online de todos. Encontrá oportunidades y publicá tus productos.">
+  <meta property="og:image" content="portada-vencomfe.webp">
 
-  <title>CompraZo | Lo que buscás. Alguien lo tiene.</title>
-  <meta name="description" content="CompraZo: encontrá productos nuevos y usados, publicá gratis y contactá directamente con vendedores.">
+  <title>VENCOMFE | Comprá, vendé y publicá</title>
+  <meta name="description" content="VENCOMFE: encontrá productos nuevos y usados, publicá y contactá directamente con vendedores.">
 
+  <link rel="icon" type="image/png" href="logo-vencomfe.png">
   <link rel="stylesheet" href="styles.css">
 
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
@@ -22,8 +27,8 @@
   <header class="site-header">
     <div class="header-container">
 
-      <a href="#inicio" class="logo" aria-label="CompraZo - Inicio">
-        <span>Compra</span><strong>Zo</strong>
+      <a href="#inicio" class="logo logo-imagen" aria-label="VENCOMFE - Inicio">
+        <img src="logo-vencomfe.png" alt="VENCOMFE - Comprá, vendé y publicá">
       </a>
 
       <nav aria-label="Navegación principal">
@@ -46,21 +51,25 @@
     <!-- PORTADA -->
     <section id="inicio" class="hero">
       <div class="hero-content">
-        <span class="hero-tag">COMPRA Y VENTA ONLINE</span>
+        <span class="hero-tag">COMPRÁ · VENDÉ · PUBLICÁ</span>
 
         <h1>
-          Lo que buscás.
-          <span>Alguien lo tiene.</span>
+          El mercado online.
+          <span>De todos.</span>
         </h1>
 
         <p>
-          Encontrá oportunidades, descubrí productos
-          y vendé lo que ya no necesitás.
+          Encontrá oportunidades, publicá tus productos y conectá directamente con compradores y vendedores.
         </p>
 
         <a href="#productos" class="primary-button">
           Explorar productos
         </a>
+      </div>
+      <div class="hero-visual">
+        <img src="portada-vencomfe.webp"
+             alt="Selección de productos para comprar y vender en VENCOMFE"
+             fetchpriority="high">
       </div>
     </section>
 
@@ -82,7 +91,7 @@
         >
 
         <select id="filtroCategoria" aria-label="Filtrar por categoría">
-          <option value="Todas">Todas las categorías</option>
+          <option value="">Todas las categorías</option>
           <option value="Electrónica">Electrónica</option>
           <option value="Hogar">Hogar</option>
           <option value="Vehículos">Vehículos</option>
@@ -94,7 +103,7 @@
         </select>
 
         <select id="filtroProvincia" aria-label="Filtrar por provincia">
-          <option value="Todas">Todas las provincias</option>
+          <option value="">Todas las provincias</option>
         </select>
 
         <input
@@ -168,7 +177,7 @@
 
       <h2>Recuperar contraseña</h2>
 
-      <p>Ingresá tu nueva contraseña para volver a tu cuenta de CompraZo.</p>
+      <p>Ingresá tu nueva contraseña para volver a tu cuenta de VENCOMFE.</p>
 
       <form id="formNuevaClave">
 
@@ -376,7 +385,7 @@
           <h3>¿Cómo funciona?</h3>
 
           <ol>
-            <li>Descargá la plantilla de CompraZo.</li>
+            <li>Descargá la plantilla de VENCOMFE.</li>
             <li>Completá una fila por cada producto.</li>
             <li>Agregá los nombres de las fotos en las columnas correspondientes.</li>
             <li>Seleccioná la planilla y las fotografías desde tu computadora.</li>
@@ -470,11 +479,11 @@
   <footer class="site-footer">
     <div class="footer-content">
 
-      <a href="#inicio" class="logo">
-        <span>Compra</span><strong>Zo</strong>
+      <a href="#inicio" class="logo logo-imagen logo-footer" aria-label="VENCOMFE - Inicio">
+        <img src="logo-vencomfe.png" alt="VENCOMFE">
       </a>
 
-      <p>Lo que buscás. Alguien lo tiene.</p>
+      <p>Comprá · Vendé · Publicá. El mercado online de todos.</p>
 
       <div class="footer-links">
         <a href="#inicio">Inicio</a>
@@ -488,7 +497,7 @@
       </div>
 
       <p class="copyright">
-        © 2026 CompraZo. Todos los derechos reservados.
+        © 2026 VENCOMFE. Todos los derechos reservados.
       </p>
 
     </div>

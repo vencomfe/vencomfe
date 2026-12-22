@@ -1,13 +1,13 @@
 
 // ============================================
-// COMPRAZO - APLICACIÓN PRINCIPAL
+// VENCOMFE - APLICACIÓN PRINCIPAL
 // ============================================
 
-console.log("COMPRAZO: APP.JS ACTUALIZADO");
+console.log("VENCOMFE: APP.JS ACTUALIZADO");
 
-const clienteCompraZo = window.supabaseClient;
+const clienteVENCOMFE = window.supabaseClient;
 
-if (!clienteCompraZo) {
+if (!clienteVENCOMFE) {
   alert("No se encontró Supabase. Revisá supabase-config.js.");
   throw new Error("Supabase no está configurado.");
 }
@@ -126,7 +126,7 @@ function mostrarCuenta(usuario) {
 
     if (usuarioActual) {
       usuarioActual.textContent =
-        "Sesión iniciada: " + (usuarioLogueado.email || "");
+        "Sesión iniciada correctamente.";
     }
   } else {
     if (cuentaDesconectada) cuentaDesconectada.hidden = false;
@@ -154,7 +154,7 @@ if (botonRegistrar) {
 
     mensaje(mensajeCuenta, "Creando tu cuenta...");
 
-    const { data, error } = await clienteCompraZo.auth.signUp({
+    const { data, error } = await clienteVENCOMFE.auth.signUp({
       email,
       password
     });
@@ -191,7 +191,7 @@ if (botonIngresar) {
     mensaje(mensajeCuenta, "Iniciando sesión...");
 
     const { data, error } =
-      await clienteCompraZo.auth.signInWithPassword({
+      await clienteVENCOMFE.auth.signInWithPassword({
         email,
         password
       });
@@ -207,7 +207,7 @@ if (botonIngresar) {
     }
 
     mostrarCuenta(data.user);
-    mensaje(mensajeCuenta, "¡Bienvenido a CompraZo!");
+    mensaje(mensajeCuenta, "¡Bienvenido a VENCOMFE!");
   });
 }
 
@@ -215,7 +215,7 @@ if (botonSalir) {
   botonSalir.addEventListener("click", async () => {
     mensaje(mensajeCuenta, "Cerrando sesión...");
 
-    const { error } = await clienteCompraZo.auth.signOut();
+    const { error } = await clienteVENCOMFE.auth.signOut();
 
     if (error) {
       mensaje(mensajeCuenta, "Error: " + error.message);
@@ -239,7 +239,7 @@ if (botonOlvideClave) {
     mensaje(mensajeCuenta, "Enviando correo de recuperación...");
 
     const { error } =
-      await clienteCompraZo.auth.resetPasswordForEmail(email, {
+      await clienteVENCOMFE.auth.resetPasswordForEmail(email, {
         redirectTo:
           window.location.origin +
           window.location.pathname +
@@ -293,7 +293,7 @@ if (formularioNuevaClave) {
 
     mensaje(texto, "Guardando nueva contraseña...");
 
-    const { error } = await clienteCompraZo.auth.updateUser({
+    const { error } = await clienteVENCOMFE.auth.updateUser({
       password: nueva
     });
 
@@ -308,7 +308,7 @@ if (formularioNuevaClave) {
 
     if (seccionRecuperar) seccionRecuperar.hidden = true;
 
-    await clienteCompraZo.auth.signOut();
+    await clienteVENCOMFE.auth.signOut();
 
     window.history.replaceState(
       {},
@@ -324,7 +324,7 @@ if (formularioNuevaClave) {
 // SESIÓN
 // ============================================
 
-clienteCompraZo.auth.onAuthStateChange((evento, session) => {
+clienteVENCOMFE.auth.onAuthStateChange((evento, session) => {
   mostrarCuenta(session?.user || null);
 
   if (evento === "PASSWORD_RECOVERY") {
@@ -373,7 +373,7 @@ function actualizarProvincias() {
 async function cargarProductos() {
   mensaje(mensajeVacio, "Cargando productos...");
 
-  const { data, error } = await clienteCompraZo
+  const { data, error } = await clienteVENCOMFE
     .from("listings")
     .select("*")
     .order("created_at", { ascending: false });
@@ -411,10 +411,12 @@ function obtenerProductosFiltrados() {
 
     const coincideCategoria =
       !categoria ||
+      normalizarTexto(categoria) === "todas" ||
       normalizarTexto(producto.category) === normalizarTexto(categoria);
 
     const coincideProvincia =
       !provincia ||
+      normalizarTexto(provincia) === "todas" ||
       normalizarTexto(producto.province) === normalizarTexto(provincia);
 
     const coincideLocalidad =
@@ -470,7 +472,7 @@ function mostrarProductos() {
 
     const enlaceWhatsApp = telefono
       ? `https://wa.me/${telefono}?text=${encodeURIComponent(
-          "Hola, vi tu publicación en CompraZo: " + producto.title
+          "Hola, vi tu publicación en VENCOMFE: " + producto.title
         )}`
       : "";
 
@@ -682,7 +684,7 @@ async function subirFotografias(archivos) {
       Math.random().toString(36).slice(2) +
       "-" + i + ".jpg";
 
-    const { error } = await clienteCompraZo.storage
+    const { error } = await clienteVENCOMFE.storage
       .from("product-images")
       .upload(nombre, comprimida, {
         contentType: "image/jpeg",
@@ -695,7 +697,7 @@ async function subirFotografias(archivos) {
       );
     }
 
-    const { data } = clienteCompraZo.storage
+    const { data } = clienteVENCOMFE.storage
       .from("product-images")
       .getPublicUrl(nombre);
 
@@ -783,7 +785,7 @@ if (formularioPublicar) {
         status: "published"
       };
 
-      const { error } = await clienteCompraZo
+      const { error } = await clienteVENCOMFE
         .from("listings")
         .insert([nuevoProducto]);
 
@@ -874,7 +876,7 @@ function descargarPlantilla() {
     "Productos"
   );
 
-  XLSX.writeFile(libro, "Plantilla_CompraZo.xlsx");
+  XLSX.writeFile(libro, "Plantilla_VENCOMFE.xlsx");
 
   mensaje(
     estadoImportacion,
@@ -1190,7 +1192,7 @@ async function subirImagenImportada(imagen, indice) {
     Math.random().toString(36).slice(2) +
     "-import-" + indice + ".jpg";
 
-  const { error } = await clienteCompraZo.storage
+  const { error } = await clienteVENCOMFE.storage
     .from("product-images")
     .upload(nombre, comprimida, {
       contentType: "image/jpeg",
@@ -1206,7 +1208,7 @@ async function subirImagenImportada(imagen, indice) {
     );
   }
 
-  const { data } = clienteCompraZo.storage
+  const { data } = clienteVENCOMFE.storage
     .from("product-images")
     .getPublicUrl(nombre);
 
@@ -1235,7 +1237,7 @@ async function importarProductos() {
   }
 
   if (!confirm(
-    `Vas a publicar ${validos.length} productos en CompraZo. ¿Querés continuar?`
+    `Vas a publicar ${validos.length} productos en VENCOMFE. ¿Querés continuar?`
   )) {
     return;
   }
@@ -1285,7 +1287,7 @@ async function importarProductos() {
         status: "published"
       };
 
-      const { error } = await clienteCompraZo
+      const { error } = await clienteVENCOMFE
         .from("listings")
         .insert([nuevoProducto]);
 
@@ -1331,13 +1333,13 @@ if (botonConfirmarImportacion) {
 }
 
 // ============================================
-// INICIAR COMPRAZO
+// INICIAR VENCOMFE
 // ============================================
 
-async function iniciarCompraZo() {
+async function iniciarVENCOMFE() {
   try {
     const { data, error } =
-      await clienteCompraZo.auth.getSession();
+      await clienteVENCOMFE.auth.getSession();
 
     if (error) {
       console.error(
@@ -1351,19 +1353,19 @@ async function iniciarCompraZo() {
     await cargarProductos();
 
     console.log(
-      "CompraZo iniciado correctamente."
+      "VENCOMFE iniciado correctamente."
     );
 
   } catch (error) {
     console.error(
-      "Error al iniciar CompraZo:",
+      "Error al iniciar VENCOMFE:",
       error
     );
   }
 }
 
-iniciarCompraZo();
+iniciarVENCOMFE();
 
 console.log(
-  "CompraZo: aplicación cargada."
+  "VENCOMFE: aplicación cargada."
 );
