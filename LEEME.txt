@@ -1,0 +1,15 @@
+VENCOMFE — ARCHIVOS ACTUALIZADOS
+
+Reemplazá en tu carpeta del proyecto estos archivos:
+- index.html
+- app.js
+- styles.css
+
+Y agregá también estas dos imágenes, sin cambiarles el nombre:
+- logo-vencomfe.png
+- portada-vencomfe.webp
+
+No reemplaces supabase-config.js.
+No modifiques las tablas ni las políticas de Supabase para aplicar este diseño.
+
+Después subí los archivos al mismo repositorio de GitHub Pages.
