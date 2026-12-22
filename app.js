@@ -3,7 +3,7 @@
 // VENCOMFE - APLICACIÓN PRINCIPAL
 // ============================================
 
-console.log("VENCOMFE: APP.JS ACTUALIZADO");
+console.log("VENCOMFE: APP.JS CORREGIDO - PLANTILLA VENCOMFE");
 
 const clienteVENCOMFE = window.supabaseClient;
 
@@ -876,11 +876,16 @@ function descargarPlantilla() {
     "Productos"
   );
 
-  XLSX.writeFile(libro, "Plantilla_VENCOMFE.xlsx");
+  // Descargar siempre con el nombre propio de VENCOMFE.
+  // El archivo se genera en el navegador; no utiliza archivos antiguos de CompraZo.
+  XLSX.writeFile(libro, "Plantilla_VENCOMFE.xlsx", {
+    bookType: "xlsx",
+    compression: true
+  });
 
   mensaje(
     estadoImportacion,
-    "Plantilla descargada. Reemplazá el ejemplo con tus productos."
+    "Se descargó Plantilla_VENCOMFE.xlsx. Abrila desde la carpeta Descargas."
   );
 }
 
