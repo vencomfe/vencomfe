@@ -154,11 +154,13 @@ if (botonRegistrar) {
 
     mensaje(mensajeCuenta, "Creando tu cuenta...");
 
-    const { data, error } = await clienteVENCOMFE.auth.signUp({
-      email,
-      password
-    });
-
+   const { data, error } = await clienteVENCOMFE.auth.signUp({
+  email,
+  password,
+  options: {
+    emailRedirectTo: "https://vencomfe.github.io/vencomfe/"
+  }
+  });
     if (error) {
       mensaje(mensajeCuenta, "Error: " + error.message);
       return;
